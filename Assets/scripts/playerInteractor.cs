@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,8 @@ public class playerInteractor : MonoBehaviour
     //vada vada
     public float interactDistance = 5;
     public InputActionReference interactAction;
+
+    private Interactable currentLookedAt;
 
     private void OnEnable()
     {
@@ -23,22 +26,25 @@ public class playerInteractor : MonoBehaviour
         if (didRaycast)
         {
             GameObject hitObject = raycastHitInfo.collider.gameObject;
-  
+   
             Interactable interactable = hitObject.GetComponent<Interactable>();
 
             if (interactable != null)
             {
-              
-
+                currentLookedAt = interactable;
             }
+            else currentLookedAt = null;
         }
+        else currentLookedAt = null;
 
 
     }
-
     private void OnInteractPerformed(InputAction.CallbackContext callbackContext) 
     {
         Debug.Log("I button pressed");
-    
+        if (currentLookedAt != null)
+        {
+            currentLookedAt.Interact();
+        }
     }
 }

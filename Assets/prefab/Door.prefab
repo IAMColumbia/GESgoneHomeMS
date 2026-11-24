@@ -641,6 +641,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2160
   m_Size: {x: -0.47905922, y: 2.7915807, z: -0.52364445}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -740,6 +741,7 @@ GameObject:
   - component: {fileID: 5774866526539814218}
   - component: {fileID: 8457890224004380775}
   - component: {fileID: 4378751625123477744}
+  - component: {fileID: 859198811524973832}
   m_Layer: 0
   m_Name: Door
   m_TagString: Untagged
@@ -1021,6 +1023,7 @@ MonoBehaviour:
   m_UnmodifiedMeshVersion: 2870
   m_Size: {x: 1.6420629, y: 2.3174396, z: 0.47349644}
   m_LocalCenter: {x: 0, y: 0, z: 0}
+  m_PivotRatio: {x: 0, y: 0, z: 0}
   references:
     version: 2
     RefIds:
@@ -1106,3 +1109,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &859198811524973832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8694776992782476042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fb90d4622440cd4485c002fc9370034, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Door
+  animator: {fileID: 2776878000617864875}
+  doorOpen: 0

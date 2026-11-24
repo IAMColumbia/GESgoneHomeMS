@@ -530,6 +530,7 @@ GameObject:
   - component: {fileID: 1303815149}
   - component: {fileID: 1303815148}
   - component: {fileID: 1303815152}
+  - component: {fileID: 1303815153}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -639,7 +640,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 1303815147}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3c5fdeb5e6347f9498969b9f9869e60b, type: 3}
+  m_Script: {fileID: 11500000, guid: d52915ee8bc0be04781027ee0b492072, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interactable
+--- !u!114 &1303815153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1303815147}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0efd517be731246489d1e63d79f6d8fb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interactable
 --- !u!1001 &1567521756
@@ -682,6 +695,22 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0.18455416
       objectReference: {fileID: 0}
+    - target: {fileID: 5836838848610532910, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+      propertyPath: speed
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5836838848610532910, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+      propertyPath: moveAction
+      value: 
+      objectReference: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 5836838848610532910, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+      propertyPath: characterController
+      value: 
+      objectReference: {fileID: 1567521763}
+    - target: {fileID: 5926152053938330617, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+      propertyPath: interactAction
+      value: 
+      objectReference: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     - target: {fileID: 9152667251407868171, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.8399902
@@ -727,6 +756,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+--- !u!143 &1567521763 stripped
+CharacterController:
+  m_CorrespondingSourceObject: {fileID: 4383586139437494755, guid: 91b27c54e0b47c44d86b4f4b89013aa9, type: 3}
+  m_PrefabInstance: {fileID: 1567521756}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

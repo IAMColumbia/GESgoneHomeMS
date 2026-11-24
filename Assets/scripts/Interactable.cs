@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Interactable : MonoBehaviour
 {
-   private void Interact()
+   public virtual void Interact()
     {
         Debug.Log("HIHIHI");
     }
