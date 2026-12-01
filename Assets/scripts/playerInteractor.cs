@@ -7,6 +7,7 @@ public class playerInteractor : MonoBehaviour
     //vada vada
     public float interactDistance = 5;
     public InputActionReference interactAction;
+    public LayerMask interactableLayers;
 
     public Interactable currentLookedAt;
     public Interactable CurrentLookedAt => currentLookedAt;
@@ -20,7 +21,7 @@ public class playerInteractor : MonoBehaviour
         Transform camP = Camera.main.transform;
         RaycastHit raycastHitInfo;
         bool didRaycast =
-            Physics.Raycast(camP.position, camP.forward, out raycastHitInfo, interactDistance);
+            Physics.Raycast(camP.position, camP.forward, out raycastHitInfo, interactDistance, interactableLayers);
             //hysics.Raycast(Camera.main.transform.position, Camera.main.transform.forward,interactDistance);
             //(Camera.main.transform.position, Camera.main.transform.forward * interactDistance);
         Debug.DrawRay(Camera.main.transform.position, Camera.main.transform.forward * interactDistance, Color.red);
