@@ -7,7 +7,11 @@ public class Reticle : MonoBehaviour
     [SerializeField] private playerInteractor playerInteractor;
     [SerializeField] private Image reticleImage;
     [SerializeField] private Color neutralColor, interactColor;
-    private void LateUpdate()
+    private void Start()
+    {
+        reticleImage.color = neutralColor;
+    }
+    void LateUpdate()
     {
         var interactable = playerInteractor.CurrentLookedAt;
         if (interactable != null)
