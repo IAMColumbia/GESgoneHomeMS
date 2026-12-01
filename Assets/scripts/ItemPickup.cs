@@ -11,7 +11,7 @@ public class ItemPickup : Interactable
     {
         base.DoInteract(PlayerInteractor);
         PlayerInventory inventory = PlayerInteractor.GetComponent<PlayerInventory>();
-        inventory.Items.Add(this);
+        inventory.Items.Add(this.itemData);
         Destroy(this.gameObject);
     }
 }
