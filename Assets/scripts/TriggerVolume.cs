@@ -9,12 +9,19 @@ public class TriggerVolume : MonoBehaviour
     void OnTriggerEnter(Collider other)
     { if (other.CompareTag("Player"))
         {
-            if (!canTriggerMultiple && hasTriggered)
+         
+            
+            if (!hasTriggered)
             {
-                return;
+                playerEnter?.Invoke();
+                if (!canTriggerMultiple)
+                {
+                    hasTriggered = true;
+                }
+           
             }
-            playerEnter?.Invoke();
-            hasTriggered = true;
+
+         
         }
     }
 

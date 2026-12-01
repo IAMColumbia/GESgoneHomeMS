@@ -31,7 +31,7 @@ public class playerInteractor : MonoBehaviour
    
             Interactable interactable = hitObject.GetComponent<Interactable>();
 
-            if (interactable != null && interactable.enabled)
+            if (interactable != null && interactable.enabled && interactable.CanInteract)
             {
                 currentLookedAt = interactable;
             }
@@ -44,7 +44,7 @@ public class playerInteractor : MonoBehaviour
     private void OnInteractPerformed(InputAction.CallbackContext callbackContext) 
     {
         Debug.Log("I button pressed");
-        if (currentLookedAt != null && currentLookedAt.enabled)
+        if (currentLookedAt != null)
         {
             currentLookedAt.Interact();
         }
