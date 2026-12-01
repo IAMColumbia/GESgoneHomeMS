@@ -14,4 +14,5 @@ public class ItemPickup : Interactable
         inventory.Items.Add(this.itemData);
         Destroy(this.gameObject);
     }
+
 }
