@@ -46,7 +46,7 @@ public class playerInteractor : MonoBehaviour
         Debug.Log("I button pressed");
         if (currentLookedAt != null)
         {
-            currentLookedAt.Interact();
+            currentLookedAt.Interact(this);
         }
     }
 }

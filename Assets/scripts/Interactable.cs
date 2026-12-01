@@ -9,16 +9,16 @@ public class Interactable : MonoBehaviour
 
     private bool hasBeenUsed;
     public bool CanInteract => isReusable || !hasBeenUsed;
-    public void Interact()
+    public void Interact(playerInteractor PlayerInteractor)
     { if (hasBeenUsed && !isReusable)
         {
             return;
         }
       
         hasBeenUsed = true;
-        DoInteract();
+        DoInteract(PlayerInteractor);
     }
-    protected virtual void DoInteract()
+    protected virtual void DoInteract(playerInteractor PlayerInteractor)
     {
         
     }
