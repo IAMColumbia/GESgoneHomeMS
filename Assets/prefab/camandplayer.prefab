@@ -621,9 +621,9 @@ GameObject:
   - component: {fileID: 4383586139437494755}
   - component: {fileID: 5836838848610532910}
   - component: {fileID: 5926152053938330617}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
