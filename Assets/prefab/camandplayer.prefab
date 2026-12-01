@@ -230,7 +230,7 @@ Transform:
   m_GameObject: {fileID: 1787387522945166985}
   serializedVersion: 2
   m_LocalRotation: {x: -0.053486235, y: 0.9425795, z: 0.18455416, w: 0.27317202}
-  m_LocalPosition: {x: -1.9882004, y: 1.9952403, z: 2.433091}
+  m_LocalPosition: {x: 0, y: 1.804, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -495,7 +495,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2937911318004272943}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: dummy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -699,6 +699,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::playerInteractor
   interactDistance: 5
   interactAction: {fileID: 1781555164194001046, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  interactableLayers:
+    serializedVersion: 2
+    m_Bits: 1
   currentLookedAt: {fileID: 0}
 --- !u!1 &7188165290022147731
 GameObject:
@@ -878,7 +881,7 @@ GameObject:
   - component: {fileID: 8170817413070495167}
   - component: {fileID: 8945443822128594045}
   - component: {fileID: 3821206317349768348}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
