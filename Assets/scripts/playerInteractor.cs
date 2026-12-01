@@ -8,7 +8,8 @@ public class playerInteractor : MonoBehaviour
     public float interactDistance = 5;
     public InputActionReference interactAction;
 
-    private Interactable currentLookedAt;
+    public Interactable currentLookedAt;
+    public Interactable CurrentLookedAt => currentLookedAt;
 
     private void OnEnable()
     {
