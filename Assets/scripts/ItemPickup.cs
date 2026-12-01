@@ -2,7 +2,11 @@ using UnityEngine;
 
 public class ItemPickup : Interactable
 {
-    public string DescriptionText = "text";
+    [SerializeField] private ItemData itemData;
+     void Start()
+    {
+         DisplayName = "Pick up " + itemData.displayName;
+    }
     protected override void DoInteract(playerInteractor PlayerInteractor)
     {
         base.DoInteract(PlayerInteractor);

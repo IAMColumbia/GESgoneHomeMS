@@ -10,10 +10,10 @@ public class Door : Interactable
         animator = GetComponentInParent<Animator>();
         animator.SetBool(isOpen, doorOpen);
     }
-    protected override void DoInteract()
+    protected override void DoInteract(playerInteractor PlayerInteractor)
     {
 
-        base.DoInteract();
+        base.DoInteract(PlayerInteractor);
         doorOpen = !doorOpen;
         animator.SetBool(isOpen, doorOpen);
     }

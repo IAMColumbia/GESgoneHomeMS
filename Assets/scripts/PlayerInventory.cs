@@ -3,5 +3,7 @@ using UnityEngine;
 
 public class PlayerInventory : MonoBehaviour
 {
-   [SerializeField] private List<ItemPickup> items = new List<ItemPickup>();
+   [SerializeField] private List<ItemData> items = new List<ItemData>();
+
+    public List<ItemData> Items => items;
 }
