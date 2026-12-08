@@ -43,6 +43,12 @@ public class InventoryMenu : MonoBehaviour
             ItemSlot.Setup(itemdata);
         }
     }
+    private void ShowItemDetails(ItemData selectedItemData)
+    {
+        selectedItemImage.sprite = selectedItemData.icon;
+        selectedItemNameText.text = selectedItemData.description;
+    }
+
     private void Open()
     {
         RefreshIventory();
