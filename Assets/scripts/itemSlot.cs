@@ -10,9 +10,10 @@ public class itemSlot : MonoBehaviour
     [SerializeField] Button button;
     [SerializeField] ItemData itemData;
 
-    public void Setup(ItemData itemData)
+    public void Setup(ItemData itemData, InventoryMenu inventoryMenu)
     {
-        this.itemData = itemData;
+        
         label.text = itemData.displayName;
+        button.onClick.AddListener( () => inventoryMenu.ShowItemDetails(itemData));//(;
     }
 }

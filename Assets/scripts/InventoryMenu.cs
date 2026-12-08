@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class InventoryMenu : MonoBehaviour
 {
     [SerializeField] private Image selectedItemImage;
-    [SerializeField] private TMP_Text selectedItemNameText;
+    [SerializeField] private TMP_Text selectedItemDesc;
 
     [Tooltip("The button player presses to toggle inventory")]
     [SerializeField] private InputActionReference inventoryAction;
@@ -40,13 +40,25 @@ public class InventoryMenu : MonoBehaviour
         foreach (ItemData itemdata in playerInventory.Items)
        {//itemdata names are swapped, why? idk
            itemSlot ItemSlot = Instantiate(itemSlotPrefab, itemListPanel);
-            ItemSlot.Setup(itemdata);
+            ItemSlot.Setup(itemdata,this);
         }
+        if (playerInventory.Items.Count > 0)
+        {
+            ShowItemDetails(playerInventory.Items[0]);
+        }
+        else ShowEmptyMenu();
     }
-    private void ShowItemDetails(ItemData selectedItemData)
+    public void ShowItemDetails(ItemData selectedItemData)
     {
+        selectedItemImage.gameObject.SetActive(true);
         selectedItemImage.sprite = selectedItemData.icon;
-        selectedItemNameText.text = selectedItemData.description;
+        selectedItemDesc.text = selectedItemData.description;
+    }
+    private void ShowEmptyMenu()
+    {
+        selectedItemImage.sprite = null;
+        selectedItemImage.gameObject.SetActive(false);
+        selectedItemDesc.text = "";
     }
 
     private void Open()
