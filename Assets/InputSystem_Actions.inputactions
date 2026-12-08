@@ -1010,8 +1010,8 @@
                 },
                 {
                     "name": "",
-                    "id": "18ffc8e2-dbb7-48eb-8e6f-f0167fab9dcd",
-                    "path": "<Keyboard>/tab",
+                    "id": "0c3c2822-ad9b-43f4-9c64-e767b9a25aa7",
+                    "path": "<Keyboard>/i",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -1021,8 +1021,8 @@
                 },
                 {
                     "name": "",
-                    "id": "0c3c2822-ad9b-43f4-9c64-e767b9a25aa7",
-                    "path": "<Keyboard>/i",
+                    "id": "cf2dd64b-dcb6-4fbc-aab9-a1013dc1f27a",
+                    "path": "<Keyboard>/tab",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

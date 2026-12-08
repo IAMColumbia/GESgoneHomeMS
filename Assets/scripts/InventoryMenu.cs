@@ -5,8 +5,11 @@ public class InventoryMenu : MonoBehaviour
 {
     [Tooltip("The button player presses to toggle inventory")]
     [SerializeField] private InputActionReference inventoryAction;
-  private CanvasGroup canvasGroup;
-    private bool isOpen = false; 
+    [SerializeField] private PlayerInventory playerInventory;
+    [SerializeField] private itemSlot  itemSlotPrefab;
+    [SerializeField] private Transform itemListPanel;
+    private CanvasGroup canvasGroup;
+    private bool isOpen;
 
     private void Start()
     {
@@ -21,16 +24,24 @@ public class InventoryMenu : MonoBehaviour
     {
         inventoryAction.action.performed -= OnInventoryPerformed;
     }
-    private void OnInventoryPerformed(InputAction.CallbackContext callbackContext)
+    private void RefreshIventory()
     {
-     if (isOpen) {Close(); }
-     else {Open(); }
+        foreach (Transform child in itemListPanel)
+        {
+            Destroy(child.gameObject);
+        }
+        foreach (ItemData itemdata in playerInventory.Items)
+       {
+           itemSlot ItemSlot = Instantiate(itemSlotPrefab, itemListPanel);
+            ItemSlot.Setup(itemdata);
+        }
     }
-
     private void Open()
     {
+        RefreshIventory();
+
         canvasGroup.alpha = 1;
-        canvasGroup.interactable= true;
+        canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
         isOpen = true;
     }
@@ -43,4 +54,13 @@ public class InventoryMenu : MonoBehaviour
         canvasGroup.blocksRaycasts = false;
         isOpen = false;
     }
+    private void OnInventoryPerformed(InputAction.CallbackContext callbackContext)
+    {
+     if (isOpen) 
+        Close(); 
+     else
+        Open(); 
+    }
+
+   
 }
