@@ -1,13 +1,20 @@
+using TMPro;
+using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class InventoryMenu : MonoBehaviour
 {
+    [SerializeField] private Image selectedItemImage;
+    [SerializeField] private TMP_Text selectedItemNameText;
+
     [Tooltip("The button player presses to toggle inventory")]
     [SerializeField] private InputActionReference inventoryAction;
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private itemSlot  itemSlotPrefab;
     [SerializeField] private Transform itemListPanel;
+    [SerializeField] private Behaviour[] compentsToDisable;
     private CanvasGroup canvasGroup;
     private bool isOpen;
 
@@ -31,7 +38,7 @@ public class InventoryMenu : MonoBehaviour
             Destroy(child.gameObject);
         }
         foreach (ItemData itemdata in playerInventory.Items)
-       {
+       {//itemdata names are swapped, why? idk
            itemSlot ItemSlot = Instantiate(itemSlotPrefab, itemListPanel);
             ItemSlot.Setup(itemdata);
         }
@@ -44,6 +51,12 @@ public class InventoryMenu : MonoBehaviour
         canvasGroup.interactable = true;
         canvasGroup.blocksRaycasts = true;
         isOpen = true;
+        foreach (Behaviour behaviour in compentsToDisable)
+        {
+            behaviour.enabled = false;
+        }
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
     }
 
 
@@ -53,7 +66,16 @@ public class InventoryMenu : MonoBehaviour
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
         isOpen = false;
+        foreach (Behaviour behaviour in compentsToDisable)
+        {
+        behaviour.enabled = true;
+        }
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
+ 
+
+
     private void OnInventoryPerformed(InputAction.CallbackContext callbackContext)
     {
      if (isOpen) 

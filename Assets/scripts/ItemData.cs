@@ -6,5 +6,5 @@ public class ItemData : ScriptableObject
     public string displayName;
 
     [TextArea] public string description;
-    public string icon;
+    public Sprite icon;
 }

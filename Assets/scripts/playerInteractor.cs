@@ -16,6 +16,10 @@ public class playerInteractor : MonoBehaviour
     {
         interactAction.action.performed += OnInteractPerformed;
     }
+     void OnDisable()
+    {
+        interactAction.action.performed -= OnInteractPerformed;
+    }
     private void Update()
     {
         Transform camP = Camera.main.transform;
@@ -43,7 +47,7 @@ public class playerInteractor : MonoBehaviour
     }
     private void OnInteractPerformed(InputAction.CallbackContext callbackContext) 
     {
-        Debug.Log("I button pressed");
+        //Debug.Log("I button pressed");
         if (currentLookedAt != null)
         {
             currentLookedAt.Interact(this);
