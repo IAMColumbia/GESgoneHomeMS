@@ -12,6 +12,7 @@ public class itemSlot : MonoBehaviour
 
     public void Setup(ItemData itemData)
     {
+        this.itemData = itemData;
         label.text = itemData.displayName;
     }
 }
