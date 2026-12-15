@@ -4952,7 +4952,7 @@ MonoBehaviour:
   displayName: Interactable
   isReusable: 1
   doorOpen: 0
-  key: {fileID: 0}
+  key: {fileID: 11400000, guid: 8c37655dc879e4b4694736d5ce383c3a, type: 2}
   lockedDisplayText: Requires some other key
   Consumer: 0
   isLocked: 1
