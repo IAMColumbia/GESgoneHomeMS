@@ -1,12 +1,16 @@
 using System.Diagnostics;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Interactable : MonoBehaviour
 {
-    public string DisplayName = "Interactable";
-
+    [FormerlySerializedAs("displayName")]
+    [SerializeField] protected private string displayName = "Interactable";
+ 
     [SerializeField] private bool isReusable = true;
 
+    public virtual string DisplayName => displayName;
     private bool hasBeenUsed;
     public bool CanInteract => isReusable || !hasBeenUsed;
     public void Interact(playerInteractor PlayerInteractor)

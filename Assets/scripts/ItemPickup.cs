@@ -5,7 +5,7 @@ public class ItemPickup : Interactable
     [SerializeField] private ItemData itemData;
      void Start()
     {
-         DisplayName = "Pick up " + itemData.displayName;
+         displayName = "Pick up " + itemData.displayName;
     }
     protected override void DoInteract(playerInteractor PlayerInteractor)
     {
