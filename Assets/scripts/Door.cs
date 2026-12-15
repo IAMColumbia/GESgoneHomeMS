@@ -5,7 +5,7 @@ public class Door : Interactable
     private Animator animator;
     private const string isOpen = "DoorOpen";
     public bool doorOpen;
-    void Start()
+    protected virtual void  Start()
     {
         animator = GetComponentInParent<Animator>();
         animator.SetBool(isOpen, doorOpen);
