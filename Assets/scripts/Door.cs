@@ -14,7 +14,7 @@ public class Door : Interactable
     {
 
         base.DoInteract(PlayerInteractor);
-        doorOpen = !doorOpen;
+        doorOpen = !doorOpen; 
         animator.SetBool(isOpen, doorOpen);
     }
 }

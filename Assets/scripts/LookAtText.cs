@@ -10,7 +10,7 @@ public class LookAtText : MonoBehaviour
     var interactable = playerInteractor.CurrentLookedAt;
         if (interactable != null)
         {
-            lookAtText.text = interactable.DisplayName;
+            lookAtText.text = interactable.GetDisplayName(playerInteractor);
         }
         else
         {

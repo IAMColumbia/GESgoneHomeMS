@@ -10,8 +10,15 @@ public class playerInteractor : MonoBehaviour
     public LayerMask interactableLayers;
 
     public Interactable currentLookedAt;
-    public Interactable CurrentLookedAt => currentLookedAt;
 
+  
+    public PlayerInventory playerInventory;
+    public PlayerInventory PlayerInventory => playerInventory;
+    public Interactable CurrentLookedAt => currentLookedAt;
+     void Start()
+    {
+        playerInventory = GetComponent<PlayerInventory>();
+    }
     private void OnEnable()
     {
         interactAction.action.performed += OnInteractPerformed;
